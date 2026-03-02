@@ -7,9 +7,6 @@ TagManager:
   - Ground
   - NPC
   - Obstacle
-  - Slope
-  - UIController
-  - Interactable
   layers:
   - Default
   - TransparentFX
