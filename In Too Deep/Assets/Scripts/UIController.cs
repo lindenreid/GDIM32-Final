@@ -53,7 +53,7 @@ public class UIController : MonoBehaviour
             Respawn();
         }
 
-        _questStatusText.text = "Quest Status: " + _currentQuestStatus;
+/////////////////////////////////////////////////////////////////////////////////        _questStatusText.text = "Quest Status: " + _currentQuestStatus;
 
     }
 
