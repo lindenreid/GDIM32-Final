@@ -29,7 +29,7 @@ public class UIController : MonoBehaviour
     {
         _healthbar.value = _maxHealth;
         losehealth(50);
-        gainhealth(30);
+        gainhealth(100);
         _currentQuestStatus = "None";
     }
 
