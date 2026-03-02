@@ -1,14 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CheckpointController : MonoBehaviour
 {
-    private void OnTriggerEnter(Collider isPlayer)
+    [SerializeField] private player _player;
+    private void OnTriggerEnter(Collider other)
     {
-        if (isPlayer.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
-            
+            UIController ui = FindObjectOfType<UIController>();
+            ui.SetRespawnPoint(transform);
         }
     }
 }
+

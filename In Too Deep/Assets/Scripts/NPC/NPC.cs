@@ -1,20 +1,13 @@
 using UnityEngine;
-public enum questState
-{
-    Accepted, 
-    Ready, 
-    Completed
-}
-public abstract class NPC : MonoBehaviour
-{
-    [SerializeField] protected string npcName;
-    protected questState _currentQuestState;
-    
 
-    void Start()
+public class NPC : MonoBehaviour
+{
+    [SerializeField] protected string[] _dialogueLines;
+    protected virtual void Interact()
     {
-        
+        for (int i = 0; i < _dialogueLines.Length; i++)
+        {
+            Debug.Log(_dialogueLines[i]);
+        }
     }
-
-    public abstract void Interact(player player);
 }

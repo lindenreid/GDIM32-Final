@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -15,13 +16,21 @@ public class UIController : MonoBehaviour
     [SerializeField] private GameObject _player;
     [SerializeField] private float _maximum_height;
     [SerializeField] private TextMeshProUGUI _depth_text;
+    [SerializeField] private float _maxHealth = 200f;
+    private Transform _respawnPoint;
+
+
+    [SerializeField] private TextMeshProUGUI _questStatusText;
+    public string _currentQuestStatus;
     private float seconds_of_healing=0;
 
     // Start is called before the first frame update
     void Start()
     {
+        _healthbar.value = _maxHealth;
         losehealth(50);
         gainhealth(30);
+        _currentQuestStatus = "None";
     }
 
     // Update is called once per frame
@@ -39,6 +48,12 @@ public class UIController : MonoBehaviour
             seconds_of_healing -= Time.deltaTime;
             _healthbar.value += Time.deltaTime * _healingrate;
         }
+        if (_healthbar.value <= 0)
+        {
+            Respawn();
+        }
+
+        _questStatusText.text = "Quest Status: " + _currentQuestStatus;
 
     }
 
@@ -53,4 +68,19 @@ public class UIController : MonoBehaviour
         seconds_of_healing += healing_seconds;
     }
 
+// respawn logic
+    public void Respawn()
+    {
+        if (_respawnPoint != null)
+        {
+            _player.transform.position = _respawnPoint.position;
+            _healthbar.value = _maxHealth;
+
+        }
+    }
+
+    public void SetRespawnPoint(Transform newRespawnPoint)
+    {
+        _respawnPoint = newRespawnPoint;
+    }
 }
